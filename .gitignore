@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Asset build helpers (keep manifest.json, ignore scratch)
+assets/_videos.txt
+assets/_curate.ps1
+
+# Temp
+*.tmp
+*.log

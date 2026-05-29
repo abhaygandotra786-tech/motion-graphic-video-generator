@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Swishly — AI Motion Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Caveat:wght@400;700&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+</head>
+<body>
+
+  <!-- ============== APP SHELL ============== -->
+  <div class="app" id="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand" data-route="home">
+        <div class="brand-mark">
+          <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg-grad" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+            <path d="M6 22 C 12 22, 12 10, 18 10 S 24 22, 28 22"
+                  fill="none" stroke="url(#bg-grad)" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="6" cy="22" r="2.4" fill="#a78bfa"/>
+            <circle cx="28" cy="22" r="2.4" fill="#f472b6"/>
+          </svg>
+        </div>
+        <span class="brand-name">Swishly</span>
+      </div>
+
+      <nav class="nav">
+        <a class="nav-item active" data-route="home">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z" fill="currentColor"/></svg>
+          <span>Create Animation</span>
+        </a>
+        <a class="nav-item" data-route="templates">
+          <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg>
+          <span>Templates</span>
+        </a>
+        <a class="nav-item" data-route="projects">
+          <svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 012-2h4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" fill="currentColor"/></svg>
+          <span>My Projects</span>
+        </a>
+        <a class="nav-item" data-route="community">
+          <svg viewBox="0 0 24 24"><path d="M16 11a4 4 0 100-8 4 4 0 000 8zM8 13a3 3 0 100-6 3 3 0 000 6zm0 2c-2.7 0-8 1.3-8 4v2h11v-2c0-1.3.7-2.4 1.8-3.2C11.5 15.3 9.5 15 8 15zm8-1c-.6 0-1.4.1-2.3.3 1.4 1 2.3 2.3 2.3 3.7v2h8v-2c0-2.7-5.3-4-8-4z" fill="currentColor"/></svg>
+          <span>Community</span>
+        </a>
+        <a class="nav-item" data-route="help">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 16a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm1.6-6.3c-.7.5-.9.9-.9 1.6v.4h-1.6v-.5c0-1.2.5-2 1.4-2.6.7-.5.9-.8.9-1.4 0-.7-.5-1.2-1.3-1.2-.9 0-1.4.6-1.5 1.6H8.7C8.8 7.4 10.1 6 12.2 6c2.1 0 3.4 1.2 3.4 2.9 0 1.2-.6 2-1.5 2.7z" fill="currentColor"/></svg>
+          <span>Tutorials & Help</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="tier-card">
+          <div class="tier-row">
+            <span class="tier-badge">MINI</span>
+            <span class="tier-credits">12 / 30</span>
+          </div>
+          <div class="tier-bar"><div class="tier-fill" style="width:40%"></div></div>
+          <button class="btn btn-ghost btn-sm">Upgrade</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+      <header class="topbar">
+        <div class="top-left" id="top-left">
+          <div class="search">
+            <svg viewBox="0 0 24 24" width="16" height="16"><path d="M10 4a6 6 0 104.47 10.03l5.25 5.25 1.41-1.41-5.25-5.25A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z" fill="currentColor"/></svg>
+            <input type="text" placeholder="Search animations, templates..." />
+          </div>
+        </div>
+        <div class="top-right">
+          <button class="btn btn-ghost" id="btn-feedback">Feedback</button>
+          <button class="btn btn-primary" id="btn-new">+ New animation</button>
+          <div class="avatar">S</div>
+        </div>
+      </header>
+
+      <!-- ============ HOME VIEW ============ -->
+      <section class="view view-home active" data-view="home">
+        <div class="hero">
+          <div class="hero-eyebrow">
+            <span class="dot"></span> Your AI motion designer
+          </div>
+          <h1 class="hero-title">What can I help <em>animate</em>?</h1>
+          <p class="hero-sub">Describe an animation, paste a brand, or pick a template below. Generation takes about 30 seconds.</p>
+
+          <div class="prompt-card">
+            <textarea id="prompt-input" placeholder="e.g. Apple-style 30 second countdown with soft typography…"></textarea>
+            <div class="prompt-row">
+              <div class="prompt-chips" id="prompt-chips">
+                <button class="chip" data-style="auto" style="background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent">✨ AI Auto-generate</button>
+                <button class="chip" data-style="kinetic">Kinetic typography</button>
+                <button class="chip" data-style="logo">Logo reveal</button>
+                <button class="chip" data-style="countdown">Countdown</button>
+                <button class="chip" data-style="chart">Bar chart</button>
+                <button class="chip" data-style="notif">Notification</button>
+                <button class="chip" data-style="glitch">Glitch hook</button>
+                <button class="chip" data-style="liquid">Liquid gradient</button>
+                <button class="chip" data-style="cube">3D cube</button>
+                <button class="chip" data-style="pricing">Pricing card</button>
+                <button class="chip" data-style="quote">Quote card</button>
+                <button class="chip" data-style="stats">Stats grid</button>
+                <button class="chip" data-style="confetti">Confetti</button>
+                <button class="chip" data-style="typewriter">Typewriter</button>
+                <button class="chip" data-style="split">Split letters</button>
+                <button class="chip" data-style="reel">Mesh reel (IG)</button>
+                <button class="chip" data-style="yt">YouTube title</button>
+                <button class="chip" data-style="battery">Phone battery (motivation)</button>
+              </div>
+              <div class="prompt-actions">
+                <label class="toggle">
+                  <input type="checkbox" id="multi-scene" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label">Multi-scene</span>
+                </label>
+                <button class="btn btn-primary btn-lg" id="btn-generate">
+                  <span>Generate</span>
+                  <svg viewBox="0 0 24 24" width="16"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cats" id="cats">
+          <button class="cat active" data-cat="all">All</button>
+          <button class="cat" data-cat="text">Text</button>
+          <button class="cat" data-cat="graphics">Graphics</button>
+          <button class="cat" data-cat="overlay">Overlays</button>
+          <button class="cat" data-cat="logo">Logos</button>
+          <button class="cat" data-cat="social">Social Media</button>
+          <button class="cat" data-cat="data">Charts & Data</button>
+          <button class="cat" data-cat="money">Money</button>
+          <button class="cat" data-cat="ui">UI Elements</button>
+          <button class="cat" data-cat="launch">Launch Videos</button>
+        </div>
+
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <!-- ============ TEMPLATES VIEW ============ -->
+      <section class="view view-templates" data-view="templates">
+        <div class="page-head">
+          <h2>All templates</h2>
+          <p>Hover any tile to preview. Click to open in the editor.</p>
+          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm" id="btn-import-lottie">+ Import Lottie (.json)</button>
+            <button class="btn btn-ghost btn-sm" id="btn-load-curated">📦 Load 30 free animations</button>
+            <button class="btn btn-ghost btn-sm" id="btn-batch-generate">⚡ Batch generate 50 templates</button>
+          </div>
+        </div>
+        <!-- Hidden file input for Lottie import -->
+        <input type="file" id="lottie-file-input" accept=".json" multiple style="display:none" />
+        <div class="cats" id="cats-2">
+          <button class="cat active" data-cat="all">All</button>
+          <button class="cat" data-cat="text">Text</button>
+          <button class="cat" data-cat="graphics">Graphics</button>
+          <button class="cat" data-cat="overlay">Overlays</button>
+          <button class="cat" data-cat="logo">Logos</button>
+          <button class="cat" data-cat="social">Social Media</button>
+          <button class="cat" data-cat="data">Charts & Data</button>
+          <button class="cat" data-cat="ui">UI Elements</button>
+        </div>
+        <div class="gallery" id="gallery-2"></div>
+      </section>
+
+      <!-- ============ PROJECTS VIEW ============ -->
+      <section class="view view-projects" data-view="projects">
+        <div class="page-head">
+          <h2>My projects</h2>
+          <p>Your saved animations. Stored locally in this browser.</p>
+        </div>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <!-- ============ COMMUNITY VIEW ============ -->
+      <section class="view view-community" data-view="community">
+        <div class="page-head">
+          <h2>Community</h2>
+          <p>Featured animations from creators using Swishly.</p>
+        </div>
+        <div class="gallery" id="gallery-community"></div>
+      </section>
+
+      <!-- ============ HELP VIEW ============ -->
+      <section class="view view-help" data-view="help">
+        <div class="page-head">
+          <h2>Tutorials & Help</h2>
+          <p>Quick guides to get you producing motion in minutes.</p>
+        </div>
+        <div class="help-grid">
+          <div class="help-card">
+            <div class="help-tag">GETTING STARTED</div>
+            <h3>Create your first animation</h3>
+            <p>Type a prompt or pick a template. Hit generate. The editor opens with full controls.</p>
+          </div>
+          <div class="help-card">
+            <div class="help-tag">EDITOR</div>
+            <h3>AI chat vs manual edits</h3>
+            <p>Use the AI chat panel for quick edits ("make the title pink"), or tweak each property manually.</p>
+          </div>
+          <div class="help-card">
+            <div class="help-tag">EXPORT</div>
+            <h3>MP4, WebM, GIF</h3>
+            <p>Use Record to capture a WebM, or download a self-contained HTML you can re-render anywhere.</p>
+          </div>
+          <div class="help-card">
+            <div class="help-tag">MULTI-SCENE</div>
+            <h3>Hook → Problem → Solution → CTA</h3>
+            <p>Toggle multi-scene to generate a full storyboard with 4 connected scenes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ EDITOR VIEW ============ -->
+      <section class="view view-editor" data-view="editor">
+        <header class="editor-bar">
+          <div class="eb-left">
+            <button class="btn btn-ghost btn-sm" id="btn-back">
+              <svg viewBox="0 0 24 24" width="14"><path d="M14 6l-6 6 6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Back
+            </button>
+            <input type="text" class="project-name" id="project-name" value="Untitled animation" />
+          </div>
+          <div class="eb-center">
+            <div class="seg" id="size-seg">
+              <button data-size="portrait" class="active">
+                <svg viewBox="0 0 24 24" width="14"><rect x="7" y="3" width="10" height="18" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+                Portrait
+              </button>
+              <button data-size="landscape">
+                <svg viewBox="0 0 24 24" width="14"><rect x="3" y="7" width="18" height="10" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+                Landscape
+              </button>
+              <button data-size="square">
+                <svg viewBox="0 0 24 24" width="14"><rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+                Square
+              </button>
+            </div>
+            <label class="toggle small">
+              <input type="checkbox" id="transparent-bg" />
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">Transparent BG</span>
+            </label>
+          </div>
+          <div class="eb-right">
+            <button class="btn btn-ghost btn-sm" id="btn-sound" title="Toggle sound">🔇</button>
+            <button class="btn btn-ghost btn-sm" id="btn-save">Save</button>
+            <button class="btn btn-ghost btn-sm" id="btn-record">● Record</button>
+            <button class="btn btn-primary btn-sm" id="btn-export">Export</button>
+          </div>
+        </header>
+
+        <div class="editor-body">
+          <!-- LEFT: Scenes / Layers -->
+          <div class="ed-left">
+            <div class="ed-section">
+              <div class="ed-section-head">
+                <span>Scenes</span>
+                <button class="icon-btn" title="Add scene">+</button>
+              </div>
+              <div class="scenes" id="scenes-list"></div>
+            </div>
+            <div class="ed-section">
+              <div class="ed-section-head">
+                <span>Layers</span>
+              </div>
+              <div class="layers" id="layers-list"></div>
+            </div>
+          </div>
+
+          <!-- CENTER: Preview -->
+          <div class="ed-center">
+            <div class="canvas-wrap" id="canvas-wrap">
+              <div class="canvas-bg" id="canvas-bg"></div>
+              <div class="canvas-stage" id="canvas-stage"></div>
+            </div>
+            <div class="timeline">
+              <button class="icon-btn" id="btn-play">
+                <svg viewBox="0 0 24 24" width="14"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+              </button>
+              <button class="icon-btn" id="btn-restart">
+                <svg viewBox="0 0 24 24" width="14"><path d="M12 5V2L7 6l5 4V7a5 5 0 11-5 5H5a7 7 0 107-7z" fill="currentColor"/></svg>
+              </button>
+              <span class="time" id="time-current">0.00s</span>
+              <input type="range" id="scrubber" min="0" max="1000" value="0" />
+              <span class="time" id="time-total">0.00s</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: AI chat + properties -->
+          <div class="ed-right">
+            <div class="tabs">
+              <button class="tab active" data-tab="ai">AI Chat</button>
+              <button class="tab" data-tab="props">Properties</button>
+              <button class="tab" data-tab="brand">Brand Kit</button>
+            </div>
+
+            <div class="tab-pane active" data-pane="ai">
+              <div class="chat" id="chat"></div>
+              <div class="chat-input">
+                <textarea id="chat-text" placeholder="Tell AI what to change… 'make title pink', 'speed up', 'change text to BLACK FRIDAY'"></textarea>
+                <button class="btn btn-primary btn-sm" id="btn-chat-send">Send</button>
+              </div>
+            </div>
+
+            <div class="tab-pane" data-pane="props">
+              <div class="props" id="props"></div>
+            </div>
+
+            <div class="tab-pane" data-pane="brand">
+              <div class="props" id="brand-pane">
+                <div class="brand-kit-card">
+                  <div class="prop-group-title" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:12px">Your brand</div>
+                  <div class="bk-row">
+                    <label>Logo</label>
+                    <div class="bk-logo" id="bk-logo">
+                      <span class="bk-logo-empty" id="bk-logo-empty">+</span>
+                      <img id="bk-logo-img" style="display:none" alt="logo" />
+                      <input type="file" accept="image/*" id="bk-logo-input" />
+                    </div>
+                  </div>
+                  <div class="bk-row">
+                    <label>Brand name</label>
+                    <input type="text" class="prop-input" id="bk-name" placeholder="Your brand" />
+                  </div>
+                  <div class="bk-row">
+                    <label>Colors</label>
+                    <div class="bk-swatches">
+                      <div class="bk-swatch" id="bk-c1-wrap" style="background:#a78bfa"><input type="color" id="bk-c1" value="#a78bfa" /></div>
+                      <div class="bk-swatch" id="bk-c2-wrap" style="background:#f472b6"><input type="color" id="bk-c2" value="#f472b6" /></div>
+                      <div class="bk-swatch" id="bk-c3-wrap" style="background:#22d3ee"><input type="color" id="bk-c3" value="#22d3ee" /></div>
+                      <div class="bk-swatch" id="bk-c4-wrap" style="background:#0a0a0f"><input type="color" id="bk-c4" value="#0a0a0f" /></div>
+                    </div>
+                  </div>
+                  <div class="bk-row">
+                    <label>Font</label>
+                    <select class="prop-input" id="bk-font">
+                      <option value="'Inter', sans-serif">Inter</option>
+                      <option value="'Space Grotesk', sans-serif">Space Grotesk</option>
+                      <option value="Georgia, serif">Georgia</option>
+                      <option value="-apple-system, sans-serif">SF Pro / system</option>
+                      <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+                    </select>
+                  </div>
+                  <button class="btn btn-primary bk-apply" id="bk-apply">Apply brand to animation</button>
+                </div>
+
+                <div class="brand-kit-card">
+                  <div class="prop-group-title" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin-bottom:8px">Tip</div>
+                  <p style="margin:0;font-size:13px;color:var(--ink-2);line-height:1.5">
+                    Brand kit is saved per browser. Click <em>Apply brand to animation</em> to push your colors and fonts into the current template's properties.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ============== TOAST ============== -->
+  <div class="toast-stack" id="toast-stack"></div>
+
+  <!-- ============== GENERATION OVERLAY ============== -->
+  <div class="overlay" id="gen-overlay">
+    <div class="overlay-card">
+      <div class="loader">
+        <span></span><span></span><span></span>
+      </div>
+      <h3 id="gen-title">Generating animation…</h3>
+      <p id="gen-sub">Composing scenes with AI</p>
+      <div class="loader-bar"><div class="loader-fill" id="gen-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- ============== EXPORT MODAL ============== -->
+  <div class="modal-bg" id="export-modal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Export animation</h3>
+        <button class="icon-btn" id="export-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-grid">
+          <button class="export-card" data-export="webm">
+            <div class="export-icon">🎬</div>
+            <div class="export-name">WebM Video</div>
+            <div class="export-desc">Records the live preview</div>
+          </button>
+          <button class="export-card" data-export="html">
+            <div class="export-icon">📄</div>
+            <div class="export-name">Standalone HTML</div>
+            <div class="export-desc">Self-contained, screen-recordable</div>
+          </button>
+          <button class="export-card" data-export="png">
+            <div class="export-icon">🖼️</div>
+            <div class="export-name">PNG Snapshot</div>
+            <div class="export-desc">Current frame as image</div>
+          </button>
+          <button class="export-card" data-export="gif" disabled title="Coming soon">
+            <div class="export-icon">🌀</div>
+            <div class="export-name">GIF</div>
+            <div class="export-desc">Coming soon</div>
+          </button>
+        </div>
+        <div class="quality-row">
+          <span class="quality-label">Quality</span>
+          <div class="seg" id="quality-seg">
+            <button data-q="fast">Fast</button>
+            <button data-q="balanced" class="active">Balanced</button>
+            <button data-q="high">High</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== VARIATIONS MODAL (Hera-style 4-up) ============== -->
+  <div class="var-modal" id="var-modal">
+    <div class="var-shell">
+      <div class="var-head">
+        <div>
+          <h3>Pick your favorite variation</h3>
+          <p>4 different takes on your prompt. Click one to open it in the editor.</p>
+        </div>
+        <button class="icon-btn" id="var-close">✕</button>
+      </div>
+      <div class="var-grid" id="var-grid"></div>
+      <div class="var-foot">
+        <div class="info" id="var-prompt"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost btn-sm" id="var-regen">↻ Regenerate all</button>
+          <button class="btn btn-primary btn-sm" id="var-open" disabled>Open in editor</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== SCRIPTS ============== -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/chroma-key.js"></script>
+  <script src="js/templates.js"></script>
+  <script src="js/three-engine.js"></script>
+  <script src="js/three-templates.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/lottie-templates.js"></script>
+  <script src="js/video-maker.js"></script>
+  <script src="js/asset-loader.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/llm.js"></script>
+  <script src="js/variations.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
