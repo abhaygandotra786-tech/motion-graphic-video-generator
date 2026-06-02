@@ -1,0 +1,26 @@
+{
+  "name": "motion-graphic-video-generator",
+  "version": "1.0.0",
+  "description": "AI text-to-video motion graphics generator (YouTube + Reels) built with Remotion",
+  "scripts": {
+    "dev": "remotion studio",
+    "serve": "node server/index.mjs",
+    "build:youtube": "remotion render YouTube out/youtube.mp4",
+    "build:reel": "remotion render Reel out/reel.mp4",
+    "render": "remotion render",
+    "upgrade": "remotion upgrade"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.466",
+    "@remotion/cli": "4.0.466",
+    "@remotion/fonts": "4.0.466",
+    "@remotion/renderer": "4.0.466",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "remotion": "4.0.466"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.0",
+    "typescript": "5.6.3"
+  }
+}
